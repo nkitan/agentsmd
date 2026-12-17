@@ -1,0 +1,10 @@
+.DS_Store
+*.swp
+*.swo
+.env
+.env.*
+.venv/
+node_modules/
+target/
+dist/
+__pycache__/
