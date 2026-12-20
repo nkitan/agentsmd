@@ -195,7 +195,6 @@ Reference taxonomy when choosing an art direction or prompt style for landing pa
 | **Painterly & Photographic** | Oil Painting, Duotone, Golden Hour, Highkey, SkySwap, Mark Ferrari Style (color-cycling pixel landscapes), Silent Film |
 | **Tactile & Physical Craft** | Paper Craft, Paper Cut-out, Cardboard Diorama, Stop-Motion Clay, Hand Puppet Theatre, Plastic Vinyl, Stick Figure Story, Whiteboard Explainer, Minimal Counter Story |
 | **Pixel, Retro & Stylized 3D** | Pixel Art, HD Pixel Sprite, Dark Pixel Grunge, Low-Poly Neon 3D, Starfield, Speed Lines, Limited Animation, Colored Shadow Puppetry |
-
 *(Corrected typos from original scratch list: "Paper Cut-out Ppper" → Paper Cut-out, "Hand Pupper Theatre" → Hand Puppet Theatre.)*
 
 ---
@@ -217,7 +216,16 @@ Prefer composite-only properties (`transform`, `opacity`, `clip-path`) and honor
 | **Genie Scroll** | SVG warp / CSS `clip-path` + GSAP `ScrollTrigger` | Tapered bottom-edge pinch synced to scroll progress. |
 | **3D Product Flip** | CSS `perspective` + `rotateY(180deg)` + `backface-visibility: hidden` | Spring curve with subtle highlight sweep. |
 | **Clip-Path Reveal** | CSS `clip-path: inset(...)` or `polygon(...)` | Zero-reflow wipe reveal for cards, images, and headings. |
-
+| **Video Text Mask** | CSS `background-clip: text` / SVG `<mask>` | Live video texture clipped inside display typography. |
+| **3D Scroll Character** | WebGL / Three.js + scroll-linked rig | Scroll-driven articulated character poses and camera depth. |
+| **Image Stack Intro** | Spring transforms + staggered `z-index` | Stacked photos fan or deal out into layout on mount. |
+| **Elastic Text** | Split glyphs + spring physics | Rubber-band character stretch and settle on hover or drag. |
+| **Particle Dispersion** | Canvas / WebGL point buffers | Elements scatter into drifting particles and reassemble. |
+| **Hover Index** | Pointer delegation + shared preview layer | Row hover swaps a floating media or metadata readout. |
+| **3D Object Train** | Instanced Three.js + spline path | Linked 3D meshes follow a continuous track with spacing. |
+| **X-Ray Hover** | Dual-layer clip or shader mask | Pointer reveals wireframe, blueprint, or alternate state underneath. |
+| **Rolodex Carousel** | 3D CSS `rotateX` / perspective drum | Vertical drum rotation with perspective foreshortening. |
+| **Pixel Storm** | Grid cells / GPU compute burst | High-density tile breakup and turbulent re-entry. |
 ---
 
 ## 9. Color Themes (OKLCH Tokens)
