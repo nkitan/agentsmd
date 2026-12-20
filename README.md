@@ -1,6 +1,6 @@
 # agentsmd
 
-Opinionated, battle-tested `AGENTS.md` standards and repository template distilled from production workspaces and open-source conventions (`openai/codex`, `supabase`, `vercel`, `anthropic`).
+Opinionated, battle-tested `AGENTS.md` standards and repository template distilled from production workspaces and open-source leaders (`agentsmd/agents.md`, `openai/codex`, `vercel/next.js`, `calcom/cal.diy`, `supabase/supabase`, `getsentry/sentry`, `astral-sh/ruff`, `zed-industries/zed`, `anomalyco/opencode`). See [Reference Repositories & Inspirations](docs/STANDARDS.md#reference-repositories--inspirations) for the exact pattern adopted from each repo.
 
 ## Repository Layout
 
@@ -13,7 +13,8 @@ agentsmd/
 │   ├── STANDARDS.md            # Rationale, frontmatter schema, and AGENTS.md checklist
 │   ├── ARCHITECTURE.md         # Layout, single-source-of-truth docs, monorepo scaling
 │   ├── GIT_WORKFLOW.md         # Conventional Commits, worktrees, pre-push verification
-│   └── UI_AND_TOOLCHAINS.md    # Bun, uv, rustup+cargo, Web UI & Rust GPUI/CPUI stacks
+│   ├── UI_AND_TOOLCHAINS.md    # Bun, uv, rustup+cargo, Web UI & Rust GPUI/CPUI stacks
+│   └── UI_CATALOG.md           # Researched UI websites, libs, 3D tools, craft rules, themes
 └── scripts/
     ├── verify.sh               # Validates layout, frontmatter, script syntax, and links
     └── install-agents.sh       # Installs AGENTS.md (and optional CLAUDE.md symlink)
@@ -27,10 +28,10 @@ Verify this repository:
 ./scripts/verify.sh
 ```
 
-Install `AGENTS.md` into another repository:
+Install `AGENTS.md` (and optional `CLAUDE.md` symlink or `docs/` guides) into another repository:
 
 ```bash
-./scripts/install-agents.sh /path/to/repo --symlink-claude
+./scripts/install-agents.sh /path/to/repo --symlink-claude --with-docs
 ```
 
 ## Documentation Index
@@ -39,3 +40,4 @@ Install `AGENTS.md` into another repository:
 - [Architecture](docs/ARCHITECTURE.md) — Repository layout, single-source-of-truth docs, and hierarchical monorepo rules
 - [Git Workflow](docs/GIT_WORKFLOW.md) — Conventional Commits, atomic changes, worktree isolation, and secret hygiene
 - [UI & Toolchains](docs/UI_AND_TOOLCHAINS.md) — `bun`, `uv`, `rustup`+`cargo`, Web UI (`shadcn/ui`, `MagicUI`, `21st.dev`, `DiceBear`, `unDraw`), and Rust UI (`GPUI` / `CPUI`)
+- [UI Design Catalog](docs/UI_CATALOG.md) — Vetted UI websites, component registries, motion/3D/audio libraries, AI motion skills, CSS craft rules, design styles, animations, and OKLCH themes

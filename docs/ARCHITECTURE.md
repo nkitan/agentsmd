@@ -3,7 +3,7 @@ title: Repository Architecture
 description: Standard directory layout, single-source-of-truth documentation, script conventions, and monorepo scaling.
 status: accepted
 owner: platform
-updated: 2026-12-17
+updated: 2026-12-20
 tags: [architecture, layout, monorepo, scripts]
 source_of_truth_for: [repo directory structure, script invariants, hierarchical AGENTS.md]
 ---
@@ -15,7 +15,8 @@ source_of_truth_for: [repo directory structure, script invariants, hierarchical 
 - **Root**: Only `README.md`, `AGENTS.md`, `LICENSE`, `.gitignore`, and language/build manifests (`Cargo.toml`, `package.json`, `pyproject.toml`).
 - **`docs/`**: All human and agent reference docs, architecture notes, and ADRs (`docs/adr/NNNN-slug.md` for hard-to-reverse decisions).
 - **`scripts/`**: All operational scripts (`verify.sh`, `setup.sh`, `deploy.sh`, `bench.sh`).
-- **`src/` & `tests/`**: Source code and offline tests (using temporary directories, never mutating live host state).
+- **`src/` & `tests/`**: Source code and offline tests (using temporary directories outside the repo root when testing config discovery, never mutating live host state).
+- **Acyclic dependency flow**: Enforce one-way imports across layers/packages (e.g., `core` → `protocol` → `server`/`app`). Never create reverse or circular dependencies between packages.
 
 ## Single Source of Truth
 

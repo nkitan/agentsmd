@@ -8,23 +8,29 @@ SOURCE_FILE="$ROOT_DIR/AGENTS.md"
 
 usage() {
   cat <<'EOF'
-Usage: install-agents.sh <target-repo-dir> [--symlink-claude] [--force]
+Usage: install-agents.sh <target-repo-dir> [--symlink-claude] [--with-docs] [--force]
 
 Options:
   --symlink-claude  Create/update CLAUDE.md -> AGENTS.md symlink in target dir
-  --force           Overwrite existing AGENTS.md or CLAUDE.md
+  --with-docs       Copy docs/*.md reference guides into target dir's docs/
+  --force           Overwrite existing AGENTS.md, CLAUDE.md, or docs/*.md
   -h, --help        Show this help
 EOF
 }
 
 TARGET_DIR=""
 SYMLINK_CLAUDE=0
+WITH_DOCS=0
 FORCE=0
 
 while [ "$#" -gt 0 ]; do
   case "$1" in
     --symlink-claude)
       SYMLINK_CLAUDE=1
+      shift
+      ;;
+    --with-docs)
+      WITH_DOCS=1
       shift
       ;;
     --force)
@@ -75,10 +81,30 @@ if [ "$SYMLINK_CLAUDE" -eq 1 ]; then
   if [ -e "$CLAUDE_LINK" ] || [ -L "$CLAUDE_LINK" ]; then
     if [ "$FORCE" -ne 1 ]; then
       printf 'SKIP: %s already exists (pass --force to replace).\n' "$CLAUDE_LINK"
-      exit 0
+    else
+      rm -f "$CLAUDE_LINK"
+      ln -s "AGENTS.md" "$CLAUDE_LINK"
+      printf 'LINKED: %s -> AGENTS.md\n' "$CLAUDE_LINK"
     fi
-    rm -f "$CLAUDE_LINK"
+  else
+    ln -s "AGENTS.md" "$CLAUDE_LINK"
+    printf 'LINKED: %s -> AGENTS.md\n' "$CLAUDE_LINK"
   fi
-  ln -s "AGENTS.md" "$CLAUDE_LINK"
-  printf 'LINKED: %s -> AGENTS.md\n' "$CLAUDE_LINK"
+fi
+
+if [ "$WITH_DOCS" -eq 1 ]; then
+  DOCS_SRC="$ROOT_DIR/docs"
+  DOCS_DEST="$TARGET_DIR/docs"
+  mkdir -p "$DOCS_DEST"
+  shopt -s nullglob
+  for doc in "$DOCS_SRC"/*.md; do
+    base="$(basename "$doc")"
+    dest_doc="$DOCS_DEST/$base"
+    if [ -e "$dest_doc" ] && [ "$FORCE" -ne 1 ]; then
+      printf 'SKIP: %s already exists (pass --force to overwrite).\n' "$dest_doc"
+    else
+      cp "$doc" "$dest_doc"
+      printf 'INSTALLED: %s\n' "$dest_doc"
+    fi
+  done
 fi

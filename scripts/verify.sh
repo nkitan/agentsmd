@@ -65,10 +65,25 @@ for doc in "${DOCS[@]}"; do
     fi
   done
 
+  if ! printf '%s\n' "$frontmatter" | grep -qE '^status:[[:space:]]*(draft|accepted|deprecated)$'; then
+    fail "$rel 'status' must be draft, accepted, or deprecated"
+  fi
+
   if ! printf '%s\n' "$frontmatter" | grep -qE '^updated:[[:space:]]*[0-9]{4}-[0-9]{2}-[0-9]{2}$'; then
     fail "$rel 'updated' must be YYYY-MM-DD"
   fi
 done
+
+# 3b. Enforce AGENTS.md conciseness budget (docs/STANDARDS.md)
+AGENTS_FILE="$ROOT_DIR/AGENTS.md"
+AGENTS_BYTES="$(wc -c < "$AGENTS_FILE")"
+AGENTS_LINES="$(wc -l < "$AGENTS_FILE")"
+if [ "$AGENTS_BYTES" -gt 32768 ]; then
+  fail "AGENTS.md exceeds 32 KB budget (${AGENTS_BYTES} bytes)"
+fi
+if [ "$AGENTS_LINES" -gt 150 ]; then
+  fail "AGENTS.md exceeds 150-line budget (${AGENTS_LINES} lines)"
+fi
 
 # 4. Check local markdown links in root docs and docs/*.md
 check_links_in_file() {
@@ -102,4 +117,4 @@ if [ "$ERRORS" -gt 0 ]; then
   exit 1
 fi
 
-printf 'OK: %d docs and %d scripts verified.\n' "${#DOCS[@]}" "${#SCRIPTS[@]}"
+printf 'OK: %d docs, %d scripts verified (AGENTS.md: %d lines / %d bytes).\n' "${#DOCS[@]}" "${#SCRIPTS[@]}" "$AGENTS_LINES" "$AGENTS_BYTES"

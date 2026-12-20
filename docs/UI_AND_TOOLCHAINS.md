@@ -3,7 +3,7 @@ title: UI Stacks and Language Toolchains
 description: Standardized toolchains (bun, uv, rustup+cargo), Web UI libraries, Rust GPUI/CPUI, and performance budgets.
 status: accepted
 owner: platform
-updated: 2026-12-17
+updated: 2026-12-20
 tags: [bun, uv, rust, shadcn, magicui, gpui, cpui, performance]
 source_of_truth_for: [language toolchains, web UI stack, rust UI stack, performance rules]
 ---
@@ -27,12 +27,14 @@ Build web interfaces and control planes with:
 - **Components & Primitives**: `shadcn/ui` (Radix + Tailwind CSS)
 - **Motion & Polish**: `MagicUI` and `21st.dev` primitives (spotlight cards, number tickers, subtle borders)
 - **Icons & Visuals**: `Lucide` icons, `DiceBear` for deterministic avatars (with offline SVG fallback), and `unDraw` for theme-aware vector illustrations
+- **Extended Catalog**: See [UI Design Catalog](UI_CATALOG.md) for vetted UI inspiration sites, registries (`Base UI`, `coss ui`, `Animate UI`, `React Bits`, `Dice UI`, `Kokonut UI`, `Tailark`, `Motion Primitives`, `Skiper UI`), motion/physics/audio libraries (`GSAP`, `Motion`, `Lenis`, `Theatre.js`, `Rapier`, `Matter.js`, `librosa`, `WhisperX`), AI motion skills, 3D asset tools (`Polyfork`, `sculta` suite), CSS craft rules, visual styles, and OKLCH themes.
 
 ### Web UI & Performance Rules
 
 - Keep main entry bundles lean with vendor chunk splitting and zero external runtime dependencies for local control planes.
-- Animate composite-only properties (`transform`, `opacity`) and zero-reflow color transitions (`background-color`, `color`, `border-color`).
+- Animate composite-only properties (`transform`, `opacity`, `clip-path`) and zero-reflow color transitions (`background-color`, `color`, `border-color`).
 - Honor `@media (prefers-reduced-motion: reduce)` and pause background polling when `document.hidden` is `true`.
+- Apply core visual craft rules from [UI Design Catalog §5](UI_CATALOG.md#5-core-css--visual-craft-rules): concentric border radius, alpha borders, OKLCH palettes/gradients, matched icon weight, masked edges, blurred icon swaps, dark-mode surface depth, and `100dvh` dynamic viewport.
 
 ## Rust UI Stack
 
