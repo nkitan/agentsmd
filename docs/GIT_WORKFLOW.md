@@ -29,8 +29,8 @@ Examples:
 
 1. Run scoped checks for touched packages first, then the full test suite, linter, and build after the final edit.
 2. Run `./scripts/verify.sh` to confirm docs, scripts, size budget, and links match repo state.
-3. Stage only intentional source, test, script, and doc files (`git add -p` or explicit paths—avoid blind `git add -A` when scratch files exist).
-4. Keep pull requests focused and reviewable (target under ~500 lines / ~10 files when practical). Include `Co-Authored-By` trailers if required by the target repo.
+3. Stage only files touched in the current session using explicit paths or `git add -p`—never run `git add -A` or `git add .` when parallel agents share a worktree.
+4. Keep pull requests focused and reviewable (target under ~500 lines / ~10 files when practical), avoid emojis in commits/PRs/issues, and include `Co-Authored-By` trailers if required by the target repo.
 
 ## Safe Automation & Worktrees
 

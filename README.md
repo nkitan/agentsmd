@@ -1,6 +1,6 @@
 # agentsmd
 
-Opinionated, battle-tested `AGENTS.md` standards and repository template distilled from production workspaces and open-source leaders (`agentsmd/agents.md`, `openai/codex`, `vercel/next.js`, `calcom/cal.diy`, `supabase/supabase`, `getsentry/sentry`, `astral-sh/ruff`, `zed-industries/zed`, `anomalyco/opencode`). See [Reference Repositories & Inspirations](docs/STANDARDS.md#reference-repositories--inspirations) for the exact pattern adopted from each repo.
+Opinionated, battle-tested `AGENTS.md` standards and repository template distilled from 20+ flagship and high-star niche OSS repos (`openai/codex`, `vercel/next.js`, `calcom/cal.diy`, `supabase`, `sentry`, `ruff`, `zed`, `opencode`, `steipete/agent-scripts`, `badlogic/pi-mono`, `ghostty`, `yazi`, `mise`, `obra/superpowers`, `simonw/tools`, `bun`, `biome`, `hono`, `effect`, `vitest`, `jj`, `crush`, `goose`, `aider`). See [Reference Repositories & Inspirations](docs/STANDARDS.md#reference-repositories--inspirations) for the exact pattern adopted from each repo.
 
 ## Repository Layout
 
