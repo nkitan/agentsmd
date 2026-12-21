@@ -226,6 +226,16 @@ Prefer composite-only properties (`transform`, `opacity`, `clip-path`) and honor
 | **X-Ray Hover** | Dual-layer clip or shader mask | Pointer reveals wireframe, blueprint, or alternate state underneath. |
 | **Rolodex Carousel** | 3D CSS `rotateX` / perspective drum | Vertical drum rotation with perspective foreshortening. |
 | **Pixel Storm** | Grid cells / GPU compute burst | High-density tile breakup and turbulent re-entry. |
+| Dark Mode Wipe | View Transitions API / radial clip-path | Circular theme expansion anchored to the toggle point. |
+| Number Odometer | Vertical digit strips + translateY | Rolling counter reels that snap to target values. |
+| Text Decode | Monospace glyph scramble + timed lock | Cipher characters resolve left-to-right into copy. |
+| Drag Lift | Pointer capture + scale & shadow spring | Card detaches, elevates, and settles on release. |
+| Avatar fan-out | Staggered translateX / rotate + z-index | Stacked portraits spread horizontally on hover. |
+| Toast Stack | Layout-aware translateY + scale queue | Newer alerts push older ones back with depth fade. |
+| Swipe actions | Horizontal drag delta + revealed trays | Row slides to expose quick destructive or utility controls. |
+| Checkmark draw | SVG stroke-dashoffset + ease-out | Crisp vector stroke traces confirmation on completion. |
+| Carousel depth | 3D translateZ + scale & opacity falloff | Side slides recede while the active card anchors center. |
+| Delete collapse | Height/margin spring + fade out | Removed item folds smoothly so neighbors close the gap. |
 ---
 
 ## 9. Color Themes (OKLCH Tokens)
