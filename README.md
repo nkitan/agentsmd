@@ -15,6 +15,8 @@ agentsmd/
 │   ├── GIT_WORKFLOW.md         # Conventional Commits, worktrees, pre-push verification
 │   ├── UI_AND_TOOLCHAINS.md    # Bun, uv, rustup+cargo, Web UI & Rust GPUI/CPUI stacks
 │   └── UI_CATALOG.md           # Researched UI websites, libs, 3D tools, craft rules, themes
+├── ref/
+│   └── UI                      # Curated source checklist that feeds UI docs
 └── scripts/
     ├── verify.sh               # Validates layout, frontmatter, script syntax, and links
     └── install-agents.sh       # Installs AGENTS.md (and optional CLAUDE.md symlink)

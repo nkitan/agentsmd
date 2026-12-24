@@ -15,7 +15,7 @@ fail() {
 for entry in "$ROOT_DIR"/*; do
   name="$(basename "$entry")"
   case "$name" in
-    AGENTS.md|README.md|LICENSE|docs|scripts) ;;
+    AGENTS.md|README.md|LICENSE|docs|scripts|ref) ;;
     *) fail "Unexpected root entry: $name" ;;
   esac
 done

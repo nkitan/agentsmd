@@ -4,7 +4,7 @@ Operational and engineering standards for AI coding agents and contributors. Kee
 
 ## 1. Repository Layout & Docs
 
-- **Clean root**: Keep only `README.md`, `AGENTS.md`, `LICENSE`, `.gitignore`, and top-level project manifests at the repository root.
+- **Clean root**: Keep only `README.md`, `AGENTS.md`, `LICENSE`, `.gitignore`, `docs/`, `scripts/`, `ref/` (curated source inputs), and top-level project manifests at the repository root.
 - **Documentation (`docs/`)**: Place all guides, specs, architecture notes, and ADRs in `docs/`. Maintain one owning document per topic (single source of truth) and update it in the same commit as behavior changes.
 - **Frontmatter required**: Every `docs/*.md` file must include YAML frontmatter:
   `title`, `description`, `status`, `owner`, `updated` (`YYYY-MM-DD`), `tags`, `source_of_truth_for`.
